@@ -115,7 +115,13 @@ like:
 
 After I was able to download and build the software, I had to figure out the
 next step on how to run it. The documentation said
-`java -cp jps-base-lib.jar uk.ac.cam.cares.jps.base.converter.TBoxGeneration <path to CSV>`
+
+```console
+$ java \
+  -cp jps-base-lib.jar uk.ac.cam.cares.jps.base.converter.TBoxGeneration \
+  <path to CSV>
+```
+
 should work, but again, Java is never so easy. After a lot of troubleshooting, I
 learned that I additionally needed `--add-opens java.base/java.lang=ALL-UNNAMED`
 incantation to make it work. Honestly, I can't remember why, but this is the
