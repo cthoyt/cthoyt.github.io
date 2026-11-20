@@ -1,3 +1,64 @@
+- name: 3rd Base4NFDI User Conference
+  start:
+    day: 24
+    month: November
+    year: 2026
+  end:
+    day: 24
+    month: November
+    year: 2026
+  location:
+    city: Berlin
+    country: Germany
+  # TODO add poster
+  #   poster:
+  #    name:
+  #    invited: false
+  #    url:
+
+- name: 18th Semantic Web in Libraries Conference
+  start:
+    month: November
+    day: 16
+    year: 2026
+  end:
+    month: November
+    day: 18
+    year: 2026
+  online: true
+  link: https://forum.swib.org/t/swib26-programme
+  talk:
+    invited: false
+    name: The Semantic Farm and Library Science
+    url: https://zenodo.org/records/24325960
+    date:
+      day: 18
+      month: November
+      year: 2026
+
+- name: 5th Ontologies4Chem Workshop
+  online: false
+  location:
+    city: Limburg an der Lahn
+    country: Germany
+  link: https://nfdi4chem.de/event/5th-ontologies4chem-workshop/
+  start:
+    month: November
+    day: 2
+    year: 2026
+  end:
+    month: November
+    day: 6
+    year: 2026
+  talk:
+    invited: false
+    name: Ontology Mapping and SSSOM Updates at Ontologies4Chem 2026
+    url: https://zenodo.org/records/23892214
+    date:
+      day: 3
+      month: November
+      year: 2026
+
 - name: Virtual Biocuration Conference 2026
   link: https://www.biocuration.org/events/biocuration2026-virtual/
   online: true
@@ -27,7 +88,7 @@
 - name: 4th Ontologies4Chem Workshop
   link: https://docs.google.com/document/d/17xbqr4l1CeN2LNBhwCPVzo4NDkdAq4wuqEipfE7Ng-Q/edit?tab=t.0#heading=h.yz9v4lwf4van
   location:
-    city: Limburg
+    city: Limburg an der Lahn
     country: Germany
   start:
     day: 11
