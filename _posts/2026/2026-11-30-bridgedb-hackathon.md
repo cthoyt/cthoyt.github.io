@@ -18,30 +18,27 @@ Last week, I joined long-time collaborators
 of Maastricht University quarterly hackathon to improve interoperability between
 [BridgeDb](https://bridgedb.org) and the
 [Simple Standard for Sharing Ontological Mappings (SSSOM)](https://mapping-commons.github.io/sssom).
-This blog pos
+This post gives some background on BridgeDb,
+some of my thoughts on how it could evolve towards a more SSSOM-like data model,
+and a demonstration of the hackathon results to do lossy round-trip exchange to SSSOM
 
 BridgeDb is a framework for
 semantic mappings between biomedical entities including genes, proteins, protein
 complexes, metabolites, reactions, diseases, and publications.
 
-Compared to SSSOM, BridgeDb has a relatively simple model for semantic mappings
-that only includes the identity of the subject and object. Therefore, conversion
-from SSSOM to BridgeDb is lossy, and conversion from BridgeDb to SSSOM assigns
-the least precise mapping type `oboInOwl:hasDbXref` and unknown mapping
-justification `semapv:UnspecifiedMatching`.
-
-BridgeDb uses a [void](https://semantic.farm/void)-based data model for
-describing the datasets from which its mappings were derived (e.g., Wikidata),
-but this does not yet map cleanly onto SSSOM's notion of
-[mapping source](https://w3id.org/sssom/mapping_source) nor
-[mapping set](https://w3id.org/sssom/MappingSet) metadata.
-
 ## BridgeDb Schema v4
+
+notes on how it's quite old, way predating SSSOM by almost ten years
+
+BridgeDb was originally implemented using [Apache Derby](https://db.apache.org/derby),
+which I found to be difficult to approach, especially working from languages outside
+the Java virtual machine (JVM). Regardless, the project was discontinued in Fall 2025,
+and BridgeDb is now in the process of migrating towards using [DuckDb](https://duckdb.org/)
 
 ```mermaid
 erDiagram
-    datanode ||--o{ link : "idLeft and\ncodeLeft"
-    datanode ||--o{ link : "idRight and\ncodeRight"
+    datanode ||--o{ link : "idLeft and<br>codeLeft"
+    datanode ||--o{ link : "idRight and<br>codeRight"
     link {
         VARCHAR(50) idLeft
         VARCHAR(50) codeLeft
@@ -78,6 +75,29 @@ also `sssom_pydantic.database.sql_database`). Despite it's currently
 limitations, SSSOM Pydantic implements lossy export to BridgeDB and import from
 BridgeDb, demonstrated below. Further discussion can be found here:
 <https://github.com/cthoyt/sssom-pydantic/issues/180>.
+
+Compared to SSSOM, BridgeDb has a relatively simple model for semantic mappings
+that only includes the identity of the subject and object. Therefore, conversion
+from SSSOM to BridgeDb is lossy, and conversion from BridgeDb to SSSOM assigns
+the least precise mapping type `oboInOwl:hasDbXref` and unknown mapping
+justification `semapv:UnspecifiedMatching`.
+
+BridgeDb uses a [void](https://semantic.farm/void)-based data model for
+describing the datasets from which its mappings were derived (e.g., Wikidata),
+but this does not yet map cleanly onto SSSOM's notion of
+[mapping source](https://w3id.org/sssom/mapping_source) nor
+[mapping set](https://w3id.org/sssom/MappingSet) metadata.
+
+## Questions
+
+- How to determine which chemicals are "isPrimary"? should this be done based on the contents of a given SSSOM file, or should it pull in extra information from external resources? If the information isn't available, what should be put in this field (unclear if it's nullable)
+- What to do for mappings that don't have a corresponding BridgeDB data source? For now, they are dropped
+- What goes in the bridge field of the links table?
+- How should we expect to find metadata?
+
+Some ideas for extending the BridgeDB schema to better support SSSOM interoperability and improve mapping fairness:
+
+- Add a source table that each record in the links table points to with a foreign key
 
 ## I/O for SSSOM
 
