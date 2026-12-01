@@ -34,30 +34,33 @@ It the interim, it supported curation and data standardization in
 [citations](https://www.bridgedb.org/pages/citing.html)). For comparison, SSSOM
 development began more than ten years later in 2020.
 
-### Bioregistry Integration
+## Integration with the Semantic Farm
 
-BridgeDb developed a principled and reusable approach to standardizing
-references to entities in various databases (e.g., ChEBI, Ensembl, HGNC) by
-curating a [data sources registry](https://github.com/bridgedb/datasources).
-This enabled BridgeDb, WikiPathways, and other related resources to draw from
-the same identifier standards without n
+BridgeDb developed a
+[data sources registry](https://github.com/bridgedb/datasources) that assigned
+codes to each database (e.g., `Wd` for Wikidata), stored regular expressions for
+local unique identifiers, and stored format strings for expanding local unique
+identifiers to URLs. This enabled BridgeDb, WikiPathways, and other related
+resources to standardize their identifiers in a principled way, while keeping
+the necessary metadata in a reusable TSV that wasn't part of a larger software
+component.
 
-The Bioregistry began development in 2019
+I started developing the [Semantic Farm](https://semantic.farm) in 2019, unaware
+of the similar work done in BridgeDb. Ultimately, the Semantic Farm became a
+much more generic and comprehensive resource, and in 2022, I
+[added initial support](https://github.com/bridgedb/datasources/pull/27) for
+Semantic Farm in the BridgeDb data sources registry which resulted in filling in
+missing data and adding tests for data integrity.
 
-and BridgeDb inco
-
-### Bioregistry Integration
-
-in <https://github.com/bridgedb/datasources/pull/27>, I added Bioregistry
-suppport (2022)
-
-### BridgeDb Schema v4
+### BridgeDb Schema
 
 While BridgeDb was originally implemented in Java using
 [Apache Derby](https://db.apache.org/derby) as a relational database management
 system, Derby was discontinued in Fall 2025 and BridgeDb is currently in the
 process of upgrading its schema and tech stck to use
 [DuckDb](https://duckdb.org/).
+
+Below is a schematic diagram of the proposed BridgeDb Schema v4:
 
 ```mermaid
 erDiagram
@@ -92,13 +95,47 @@ erDiagram
     }
 ```
 
-BridgeDb is currently in the process of updating its schema from using Apache
-Derby to using a SQL database (distributed as DuckDB), where it can hopefully
-converge towards using more SSSOM-like fields (see
-also `sssom_pydantic.database.sql_database`). Despite it's currently
-limitations, SSSOM Pydantic implements lossy export to BridgeDB and import from
-BridgeDb, demonstrated below. Further discussion can be found here:
-<https://github.com/cthoyt/sssom-pydantic/issues/180>.
+I have a few suggestions for improving the schema before finalization:
+
+1. The `isPrimary` column can be removed from the `attribute` table - it's
+   already a part of the `datanode` table
+2. The `info` table is currently quite limited. I would like to see it extended
+   to come to parity with the mapping set metadata model in SSSOM (see
+   [`MappingSet](https://w3id.org/sssom/MappingSet)).
+3. BridgeDb uses a [void](https://semantic.farm/void)-based data model for
+   describing the datasets from which its mappings were derived (e.g.,
+   Wikidata). These annotations are stored as independent tables with the same
+   columns whose names correspond to the BridgeDb data sources registry codes
+   (not shown above). Instead, I think that having a unified `source` table that
+   includes an additional column for the code would make this much easier for
+   joining to the `datanode` and `link` tables.
+4. BridgeDb currently assumes mappings are sourced from the resource in the
+   subject. This is not always the case, e.g., when using third-party mappings
+   from [Biomappings](https://github.com/biopragmatics/biomappings). It would be
+   valuable to add a source to the `link` table to make this explicit. SSSOM
+   does this with the [`mapping_source`](https://w3id.org/sssom/mapping_source)
+   slot, which uses a CURIE as the primary key for sources. In many cases, this
+   could map to the `source` table I proposed above, and could
+5. In general, I would like to see convergence on a more SSSOM-like data model
+   that makes the mapping predicate, justification, license, and curator
+   information more explicit.
+
+There are also a few clarifications I think are important:
+
+1. I haven't been able to figure out what the `bridge` column of the `link`
+   table does, it should be documented better or removed
+2. How should `isPrimary` be derived? Is this local to a given BridgeDb file, or
+   does it need to be calculated globally from the original database from which
+   an entity comes? Is this field nullable, e.g., for resources that aren't sure
+   how to decide?
+3. How should mappings
+
+## I/O for SSSOM
+
+The goal of the hackathon was to implement bidirectional exchange between
+BridgeDb and SSSOM. That was accomplished in
+[this pull request](https://github.com/cthoyt/sssom-pydantic/pull/181), with a
+few minor caveats.
 
 Compared to SSSOM, BridgeDb has a relatively simple model for semantic mappings
 that only includes the identity of the subject and object. Therefore, conversion
@@ -106,30 +143,7 @@ from SSSOM to BridgeDb is lossy, and conversion from BridgeDb to SSSOM assigns
 the least precise mapping type `oboInOwl:hasDbXref` and unknown mapping
 justification `semapv:UnspecifiedMatching`.
 
-BridgeDb uses a [void](https://semantic.farm/void)-based data model for
-describing the datasets from which its mappings were derived (e.g., Wikidata),
-but this does not yet map cleanly onto SSSOM's notion of
-[mapping source](https://w3id.org/sssom/mapping_source) nor
-[mapping set](https://w3id.org/sssom/MappingSet) metadata.
-
-## Questions
-
-- How to determine which chemicals are "isPrimary"? should this be done based on
-  the contents of a given SSSOM file, or should it pull in extra information
-  from external resources? If the information isn't available, what should be
-  put in this field (unclear if it's nullable)
-- What to do for mappings that don't have a corresponding BridgeDB data source?
-  For now, they are dropped
-- What goes in the bridge field of the links table?
-- How should we expect to find metadata?
-
-Some ideas for extending the BridgeDB schema to better support SSSOM
-interoperability and improve mapping fairness:
-
-- Add a source table that each record in the links table points to with a
-  foreign key
-
-## I/O for SSSOM
+### SSSOM to BridgeDb
 
 To construct a BridgeDb-compatible from a SSSOM file, such as `Biomappings
 <https://github.com/biopragmatics/biomappings>`_, use:
@@ -155,7 +169,7 @@ mappings = get_mappings_by_prefix("chebi")
 to_bridgedb(mappings, "wikidata-chebi.bridge.duckdb")
 ```
 
-### Import from BridgeDb
+### BridgeDb to SSSOM
 
 To import mappings from a BridgeDb file, such as the example amino acids mapping
 database used in the SSSOM Pydantic testing suite, use
