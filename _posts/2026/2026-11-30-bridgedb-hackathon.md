@@ -200,6 +200,6 @@ and `semapv:UnspecifiedMatching` as a mapping justification.
 ---
 
 I'm very pleased with the results of the hackathon, and the chance to spend time
-with Egon, Denise, and colleagues.
+with Egon, Denise, and colleagues. I'm looking forward to next one in 2027!
 
-![Denise, Charlie, Egon, and Youp](/img/bridgedb-hackathon-november-2026.jpg)
+![Left to right: Denise, Charlie, Egon, and Youp](/img/bridgedb-hackathon-november-2026.jpg)
