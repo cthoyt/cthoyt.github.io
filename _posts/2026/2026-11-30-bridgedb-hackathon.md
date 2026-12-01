@@ -1,7 +1,7 @@
 ---
 layout: post
 title: Enabling interoperability between BridgeDb and SSSOM
-date: 2026-11-15 10:40:00 +0100
+date: 2026-11-30 10:40:00 +0100
 author: Charles Tapley Hoyt
 tags:
   - NFDI
