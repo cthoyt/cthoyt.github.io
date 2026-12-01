@@ -134,7 +134,10 @@ The goal of the hackathon was to implement bidirectional exchange between
 BridgeDb and SSSOM. Despite some of the difference in precision between the
 formats and ongoing discussion, we were able to complete an initial
 implementation in
-[this pull request](https://github.com/cthoyt/sssom-pydantic/pull/181).
+[this pull request](https://github.com/cthoyt/sssom-pydantic/pull/181),
+which was released as part of
+[`sssom-pydantic` v0.6.11](https://github.com/cthoyt/sssom-pydantic/releases/tag/v0.6.11)
+and can be installed with `pip intall sssom-pydantic`.
 
 Compared to SSSOM, BridgeDb has a relatively simple model for semantic mappings
 that only includes the identity of the subject and object. Therefore, conversion
@@ -196,6 +199,14 @@ sssom_pydantic.write(
 
 By default, mappings are assigned `oboInOwl:hasDbXref` as a mapping predicate
 and `semapv:UnspecifiedMatching` as a mapping justification.
+
+## Motivation from NFDI
+
+The assembly of chemical and biological knowledge has been a key part of my
+research agenda for the last ten years. My work on identifier mappings,
+specifically here for metabolites and chemicals, is a key deliverable for
+[NFDI4Chem](https://nfdi4chem.de) and the
+[NFDI Section Metadata WG Ontology Harmonization and Mappings](https://github.com/nfdi-de/section-metadata-wg-onto/).
 
 ---
 
