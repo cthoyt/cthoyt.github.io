@@ -11,11 +11,10 @@
   location:
     city: Berlin
     country: Germany
-  # TODO add poster
-  #   poster:
-  #    name:
-  #    invited: false
-  #    url:
+  poster:
+    name: Operationalizing identifier interoperability across the NFDI with the Semantic Farm
+    invited: false
+    url: https://doi.org/10.5281/zenodo.24449850
 
 - name: 18th Semantic Web in Libraries Conference
   start:
