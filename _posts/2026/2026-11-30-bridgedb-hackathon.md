@@ -18,27 +18,51 @@ Last week, I joined long-time collaborators
 of Maastricht University quarterly hackathon to improve interoperability between
 [BridgeDb](https://bridgedb.org) and the
 [Simple Standard for Sharing Ontological Mappings (SSSOM)](https://mapping-commons.github.io/sssom).
-This post gives some background on BridgeDb,
-some of my thoughts on how it could evolve towards a more SSSOM-like data model,
-and a demonstration of the hackathon results to do lossy round-trip exchange to SSSOM
+This post gives some background on BridgeDb, some of my thoughts on how it could
+evolve towards a more SSSOM-like data model, and a demonstration of the
+hackathon results to do lossy round-trip exchange to SSSOM
 
-BridgeDb is a framework for
+## Background
+
+BridgeDb is a software framework, accompanying database, and web service for
 semantic mappings between biomedical entities including genes, proteins, protein
-complexes, metabolites, reactions, diseases, and publications.
+complexes, metabolites, reactions, diseases, and publications. Its development
+started in April 2009, and was first published in 2010 in
+[The BridgeDb framework: standardized access to gene, protein and metabolite identifier mapping services](https://doi.org/10.1186/1471-2105-11-5).
+It the interim, it supported curation and data standardization in
+[WikiPathways](https://www.wikipathways.org/) and several other projects (see
+[citations](https://www.bridgedb.org/pages/citing.html)). For comparison, SSSOM
+development began more than ten years later in 2020.
 
-## BridgeDb Schema v4
+### Bioregistry Integration
 
-notes on how it's quite old, way predating SSSOM by almost ten years
+BridgeDb developed a principled and reusable approach to standardizing
+references to entities in various databases (e.g., ChEBI, Ensembl, HGNC) by
+curating a [data sources registry](https://github.com/bridgedb/datasources).
+This enabled BridgeDb, WikiPathways, and other related resources to draw from
+the same identifier standards without n
 
-BridgeDb was originally implemented using [Apache Derby](https://db.apache.org/derby),
-which I found to be difficult to approach, especially working from languages outside
-the Java virtual machine (JVM). Regardless, the project was discontinued in Fall 2025,
-and BridgeDb is now in the process of migrating towards using [DuckDb](https://duckdb.org/)
+The Bioregistry began development in 2019
+
+and BridgeDb inco
+
+### Bioregistry Integration
+
+in <https://github.com/bridgedb/datasources/pull/27>, I added Bioregistry
+suppport (2022)
+
+### BridgeDb Schema v4
+
+While BridgeDb was originally implemented in Java using
+[Apache Derby](https://db.apache.org/derby) as a relational database management
+system, Derby was discontinued in Fall 2025 and BridgeDb is currently in the
+process of upgrading its schema and tech stck to use
+[DuckDb](https://duckdb.org/).
 
 ```mermaid
 erDiagram
-    datanode ||--o{ link : "idLeft and<br>codeLeft"
-    datanode ||--o{ link : "idRight and<br>codeRight"
+    datanode ||--o{ link: "idLeft and<br>codeLeft"
+    datanode ||--o{ link: "idRight and<br>codeRight"
     link {
         VARCHAR(50) idLeft
         VARCHAR(50) codeLeft
@@ -50,7 +74,7 @@ erDiagram
         VARCHAR(50) code
         SMALLINT isPrimary
     }
-    datanode ||--o{ attribute : id
+    datanode ||--o{ attribute: id
     attribute {
         VARCHAR(50) id
         VARCHAR(50) code
@@ -90,14 +114,20 @@ but this does not yet map cleanly onto SSSOM's notion of
 
 ## Questions
 
-- How to determine which chemicals are "isPrimary"? should this be done based on the contents of a given SSSOM file, or should it pull in extra information from external resources? If the information isn't available, what should be put in this field (unclear if it's nullable)
-- What to do for mappings that don't have a corresponding BridgeDB data source? For now, they are dropped
+- How to determine which chemicals are "isPrimary"? should this be done based on
+  the contents of a given SSSOM file, or should it pull in extra information
+  from external resources? If the information isn't available, what should be
+  put in this field (unclear if it's nullable)
+- What to do for mappings that don't have a corresponding BridgeDB data source?
+  For now, they are dropped
 - What goes in the bridge field of the links table?
 - How should we expect to find metadata?
 
-Some ideas for extending the BridgeDB schema to better support SSSOM interoperability and improve mapping fairness:
+Some ideas for extending the BridgeDB schema to better support SSSOM
+interoperability and improve mapping fairness:
 
-- Add a source table that each record in the links table points to with a foreign key
+- Add a source table that each record in the links table points to with a
+  foreign key
 
 ## I/O for SSSOM
 
