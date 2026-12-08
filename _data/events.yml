@@ -12,7 +12,9 @@
     city: Berlin
     country: Germany
   poster:
-    name: Operationalizing identifier interoperability across the NFDI with the Semantic Farm
+    name:
+      Operationalizing identifier interoperability across the NFDI with the
+      Semantic Farm
     invited: false
     url: https://doi.org/10.5281/zenodo.24449850
 

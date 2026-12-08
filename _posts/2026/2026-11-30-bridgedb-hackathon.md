@@ -200,6 +200,16 @@ sssom_pydantic.write(
 By default, mappings are assigned `oboInOwl:hasDbXref` as a mapping predicate
 and `semapv:UnspecifiedMatching` as a mapping justification.
 
+## Next Steps / Follow-ups
+
+One of the topics we discussed adjacent to mappings were _scientific lenses_ in
+the OpenPHACTS project. For example, under biological conditions, acetate and
+acetic acid can be considered the same (because of pH).
+
+The other big follow-up is to make a SeMRA output for metabolomics databases,
+which is a much smaller ask than making an integrative chemistry mapping dataset
+at 3-5 orders of magnitude the size.
+
 ## Motivation from NFDI
 
 The assembly of chemical and biological knowledge has been a key part of my
