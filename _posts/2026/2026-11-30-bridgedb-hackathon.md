@@ -137,7 +137,7 @@ implementation in
 [this pull request](https://github.com/cthoyt/sssom-pydantic/pull/181),
 which was released as part of
 [`sssom-pydantic` v0.6.11](https://github.com/cthoyt/sssom-pydantic/releases/tag/v0.6.11)
-and can be installed with `pip intall sssom-pydantic`.
+and can be installed with `pip install sssom-pydantic`.
 
 Compared to SSSOM, BridgeDb has a relatively simple model for semantic mappings
 that only includes the identity of the subject and object. Therefore, conversion
