@@ -12,8 +12,6 @@ minima:
     gitlab:
       - username: cthoyt
         instance: gitlab.com
-      - username: cthoyt
-        instance: git.rwth-aachen.de
     mastodon:
       - username: cthoyt
         instance: scholar.social

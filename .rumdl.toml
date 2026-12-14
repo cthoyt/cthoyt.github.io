@@ -9,6 +9,7 @@
 disable = [
     "MD033", # HTML
     "MD014", # remove $ from console with no output
+    "MD076", # Missing blank line between list items
     # REMOVE
     "MD059",
     "MD045",

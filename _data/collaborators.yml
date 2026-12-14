@@ -1,13 +1,13 @@
 - name: Northeastern University
   logo: https://i.pinimg.com/originals/0a/0d/da/0a0dda7933e3d66a17a109e723cf74be.png
   location: Boston, MA, USA
-  current: true
+  current: false
   contact: Olga Vitek
 
 - name: Pacific Northwest National Laboratory
   logo: https://upload.wikimedia.org/wikipedia/en/1/17/Pacific_Northwest_National_Laboratory_logo.svg
   location: Richland, WA, USA
-  current: true
+  current: false
   contact: Jeremy Zucker
 
 - name: Fraunhofer SCAI
