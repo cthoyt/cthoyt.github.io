@@ -20,7 +20,22 @@ Berlin, and some of the ideas for follow-up.
 
 ## Background on the Semantic Farm
 
-TODO
+The [Semantic Farm](https://semantic.farm) is a registry and set of tools to
+support semantic interoperability, data integration, and FAIR data. This means
+it's a:
+
+1. Registry - collection of ontologies, controlled vocabularies, databases,
+   schemas, and their associated metadata
+2. Metaregistry - maps between 30+ external registries
+3. Resolver - converts between CURIEs and URIs, and redirects to human-readable
+   webpages
+4. Open - open code, open data, and open infrastructure enables anyone to
+   suggest improvements (see
+   [repository](https://github.com/biopragmatics/bioregistry))
+5. Community-oriented - governed by well-defined contribution guidelines, code
+   of conduct, and project governance
+6. Domain Agnostic - evolution of the [Bioregistry](https://bioregistry.io)
+   project past biology domain
 
 ## Poster Presentation
 
@@ -174,7 +189,7 @@ the Semantic Farm are often developers of base services themselves, developers
 of user facing tools, and highly technical researchers. I want to highlight
 three discussions I had with these kinds of people:
 
-## MaRDI, MathModDB, and Plasma-O
+### MaRDI, MathModDB, and Plasma-O
 
 [Aurela Shehu](https://github.com/AurelaShehu) (Weierstrass Institute for
 Applied Analysis and Stochastics) presented on recent work from the
@@ -216,7 +231,7 @@ sense to map MathModDB to QUDT and other resources that cover units (see
 <https://semantic.farm/keyword/unit>) and will be follow-ing up for doign other
 semantic mappings.
 
-## Deutsche National Bibliothek
+### Deutsche National Bibliothek
 
 I talked with Thomas Bauer of the Deutsche National Bibliothek (DNB) about some
 of his current pain points. The DBN constructs a knowledge graph from many
@@ -231,18 +246,19 @@ pretty excited that the Semantic Farm can be used as an actionable standard
 during the pre-processing phases of the DBN knowledge graph construction to make
 it overall more consistent and usable.
 
-## re3data
+### re3data
 
-I discussed re3data with Matthias Lange - he made me aware that re3data is
-currently thinking about implementing an identifier resolver in re3data that
-duplicates functionality in the Semantic Farm. He wasn't aware of Semantic Farm,
-and luckily, identifier resolver functionality can be directly reused and
-customized from Semantic Farm, especially because Semantic Farm already maps its
-records to re3data (as well as FAIRsharing, PathGuide, TogoID, and several other
-registries of databases). I am already in contact with one of the co-leads for
-re3data, Robert Ulrich, through our work together in the NFDI Section
-International Engagement Working Group Landscaping, so we will have a follow-up
-on this soon.
+I discussed the
+[Registry of Research Data Repositories (re3data)](https://www.re3data.org/)
+with Matthias Lange - he made me aware that re3data is currently thinking about
+implementing an identifier resolver in re3data that duplicates functionality in
+the Semantic Farm. He wasn't aware of Semantic Farm, and luckily, identifier
+resolver functionality can be directly reused and customized from Semantic Farm,
+especially because Semantic Farm already maps its records to re3data (as well as
+FAIRsharing, PathGuide, TogoID, and several other registries of databases). I am
+already in contact with one of the co-leads for re3data, Robert Ulrich, through
+our work together in the NFDI Section International Engagement Working Group
+Landscaping, so we will have a follow-up on this soon.
 
 In addition, Cord Wiljes gave a presentation at the conference regarding the
 first NFDI Metadata Standard proposal which suggests that databases produced by
@@ -271,3 +287,11 @@ University). Of course, there are many things that would only be possible with
 funding, but for now, getting the support of Base4NFDI in outreach and
 communication would be a big step. I got good feedback from the Base4NFDI
 executive manager Najla Rettberg on these possibilities.
+
+---
+
+Overall, I was very pleased with the results of the Base4NFDI user conference.
+It's also a good reminder that the most important work for a resource like the
+Semantic Farm is the social work of finding users, talking with them, and
+supporting them - technical excellence and high quality content are a necessary
+but not sufficient condition.
