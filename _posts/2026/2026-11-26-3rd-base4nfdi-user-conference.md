@@ -231,6 +231,30 @@ pretty excited that the Semantic Farm can be used as an actionable standard
 during the pre-processing phases of the DBN knowledge graph construction to make
 it overall more consistent and usable.
 
+## re3data
+
+I discussed re3data with Matthias Lange - he made me aware that re3data is
+currently thinking about implementing an identifier resolver in re3data that
+duplicates functionality in the Semantic Farm. He wasn't aware of Semantic Farm,
+and luckily, identifier resolver functionality can be directly reused and
+customized from Semantic Farm, especially because Semantic Farm already maps its
+records to re3data (as well as FAIRsharing, PathGuide, TogoID, and several other
+registries of databases). I am already in contact with one of the co-leads for
+re3data, Robert Ulrich, through our work together in the NFDI Section
+International Engagement Working Group Landscaping, so we will have a follow-up
+on this soon.
+
+In addition, Cord Wiljes gave a presentation at the conference regarding the
+first NFDI Metadata Standard proposal which suggests that databases produced by
+NFDI consortia and its members are registered in re3data. Given I've already
+thought about the relationship between re3data records (which describe
+databases) and Semantic Farm records (which describe semantic spaces), I
+prepared a graphic that outlines what could be a companion NFDI Metadata
+Standard around registered semantic spaces (e.g., that are induced by databases,
+ontologies, schemas, etc.)
+
+![](/img/semantic-farm-and-re3data.svg)
+
 ## Base4NFDI Service Support Track
 
 While Base4NFDI has currently closed applications for funding for new base
@@ -240,23 +264,10 @@ which will not give funding for development nor maintenance, but can instead
 support services in running trainings, events, etc.
 
 Given the high focus on software development excellence, governance, and
-sustainability, the Semantic Farm effectively does not need any budget to
-continue existing (besides a few Euros per month for hosting costs, soon to be
-taken care of in-kind by my department at RWTH Aachen University)
-
-## re3data
-
-Discussions w/ Matthias Lange
-
-re3data is also a large part of the first NFDI metadata standard (presented by
-Cord). they are currently thinking of implenenting a resolver that duplicates
-some Semantic Farm functionalities, e.g., nmrxiv identifiers, so I reached out
-to Robert Ulrich (who is one of the editors of re3data that I already know
-through his participation in Section Int. WG Landscape)
-
-I already have an idea on making a companion proposal for registering namespaces
-(which covers ontologies, databases, and schemas).
-
-## SST proposal
-
-![](/img/semantic-farm-and-re3data.svg)
+sustainability from the beginning, the Semantic Farm effectively does not need
+any budget to continue existing (besides a few Euros per month for hosting
+costs, soon to be taken care of in-kind by my department at RWTH Aachen
+University). Of course, there are many things that would only be possible with
+funding, but for now, getting the support of Base4NFDI in outreach and
+communication would be a big step. I got good feedback from the Base4NFDI
+executive manager Najla Rettberg on these possibilities.
