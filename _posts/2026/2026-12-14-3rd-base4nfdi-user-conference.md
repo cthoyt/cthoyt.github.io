@@ -1,7 +1,7 @@
 ---
 layout: post
 title: Highlights from the 3rd Base4NFDI User Conference
-date: 2026-11-26 10:52:00 +0100
+date: 2026-12-14 13:59:00 +0100
 author: Charles Tapley Hoyt
 tags:
   - NFDI
